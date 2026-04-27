@@ -1,0 +1,37 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    @apply antialiased;
+  }
+  body {
+    @apply min-h-screen text-zinc-100;
+    background: linear-gradient(
+      160deg,
+      #030308 0%,
+      #0a0a1a 35%,
+      #0c1028 60%,
+      #120a22 100%
+    );
+  }
+  ::selection {
+    @apply bg-violet-500/40 text-white;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-violet-400;
+  }
+}
+
+@layer utilities {
+  .glass {
+    @apply border border-white/10 bg-white/5 shadow-xl shadow-black/20 backdrop-blur-xl;
+  }
+  .text-gradient {
+    @apply bg-gradient-to-r from-white via-zinc-200 to-violet-200/90 bg-clip-text text-transparent;
+  }
+  .text-gradient-accent {
+    @apply bg-gradient-to-r from-cyan-300/90 via-violet-300/90 to-fuchsia-300/80 bg-clip-text text-transparent;
+  }
+}
